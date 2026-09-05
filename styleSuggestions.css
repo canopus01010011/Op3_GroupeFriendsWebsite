@@ -1,0 +1,1562 @@
+/* =========================================================
+   CANOPUS REALM — ELEMENTAL SUGGESTIONS PAGE
+   Modern / Responsive / Glass / Fire / Water / Earth / Air
+   ========================================================= */
+
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+
+:root {
+    --bg: #030508;
+    --bg-soft: #080c12;
+
+    --surface: rgba(10, 14, 21, 0.78);
+    --surface-strong: rgba(7, 10, 16, 0.94);
+
+    --border: rgba(255, 255, 255, 0.10);
+
+    --red: #ff3d3d;
+    --red-hot: #ff1717;
+    --red-soft: rgba(255, 61, 61, .45);
+
+    --gold: #e8bd35;
+    --gold-soft: rgba(232, 189, 53, .45);
+
+    --text: #f2f4f7;
+    --muted: #9ba3af;
+
+    /* Elements */
+
+    --fire: #ff421f;
+    --fire-hot: #ffb000;
+
+    --water: #25bfff;
+    --water-deep: #0756d6;
+
+    --earth: #9a6b3f;
+    --earth-light: #c4935c;
+
+    --air: #d9f5ff;
+    --air-blue: #72cfff;
+
+    --radius: 20px;
+
+    --shadow:
+        0 20px 60px rgba(0,0,0,.45);
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    margin: 0;
+
+    font-family:
+        'Trebuchet MS',
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+
+    color: var(--text);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,0,0,.72),
+            rgba(5,9,18,.82)
+        ),
+        url('ABG.jpg') center / cover fixed;
+
+    overflow-x: hidden;
+
+    padding-top: 82px;
+}
+
+
+/* =========================================================
+   ELEMENTAL BORDER
+   ========================================================= */
+
+body::before,
+body::after {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 900;
+
+    border: 2px solid transparent;
+}
+
+
+/* -----------------------------------------
+   MAIN ENERGY BORDER
+----------------------------------------- */
+
+body::before {
+
+    background:
+        /* FIRE */
+        radial-gradient(
+            ellipse at 10% 0%,
+            rgba(255,55,20,.8),
+            transparent 30%
+        ),
+
+        /* WATER */
+        radial-gradient(
+            ellipse at 90% 100%,
+            rgba(20,150,255,.65),
+            transparent 30%
+        ),
+
+        /* EARTH */
+        radial-gradient(
+            ellipse at 0% 70%,
+            rgba(130,85,40,.65),
+            transparent 28%
+        ),
+
+        /* AIR */
+        radial-gradient(
+            ellipse at 100% 25%,
+            rgba(160,225,255,.5),
+            transparent 28%
+        );
+
+    background-size:
+        180% 180%,
+        180% 180%,
+        180% 180%,
+        180% 180%;
+
+    animation:
+        elementalAura 14s ease-in-out infinite alternate;
+
+    filter: blur(12px);
+
+    opacity: .7;
+
+    border-radius: 4px;
+}
+
+
+/* -----------------------------------------
+   SHARP INNER BORDER
+----------------------------------------- */
+
+body::after {
+
+    inset: 6px;
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+
+            rgba(255,60,25,.65),
+            rgba(80,170,255,.25),
+            rgba(155,105,55,.55),
+            rgba(150,225,255,.35),
+            rgba(255,60,25,.65)
+        );
+
+    background-size: 300% 100%;
+
+    animation:
+        elementalBorder 10s linear infinite;
+
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+
+    mask-composite: exclude;
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+
+    -webkit-mask-composite: xor;
+
+    opacity: .75;
+}
+
+
+/* =========================================================
+   BORDER ANIMATIONS
+   ========================================================= */
+
+@keyframes elementalBorder {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+@keyframes elementalAura {
+
+    0% {
+        background-position:
+            0% 0%,
+            100% 100%,
+            0% 100%,
+            100% 0%;
+    }
+
+    50% {
+        background-position:
+            100% 20%,
+            0% 80%,
+            30% 0%,
+            70% 100%;
+    }
+
+    100% {
+        background-position:
+            20% 100%,
+            80% 0%,
+            100% 70%,
+            0% 30%;
+    }
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+nav {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    min-height: 70px;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 90px 12px 20px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(3,5,8,.96),
+            rgba(3,5,8,.78)
+        );
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.35);
+}
+
+
+/* glowing red line under nav */
+
+nav::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -1px;
+
+    left: 10%;
+
+    width: 80%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--red),
+            var(--gold),
+            var(--red),
+            transparent
+        );
+
+    box-shadow:
+        0 0 12px rgba(255,50,50,.65);
+}
+
+
+nav ul {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+nav ul li {
+    margin: 0;
+}
+
+
+nav ul li a {
+
+    position: relative;
+
+    display: block;
+
+    padding: 9px 12px;
+
+    color: #d9dde3;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    letter-spacing: .3px;
+
+    border-radius: 10px;
+
+    transition:
+        color .3s ease,
+        background .3s ease,
+        transform .3s ease;
+}
+
+
+nav ul li a::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 3px;
+
+    width: 0;
+    height: 2px;
+
+    transform: translateX(-50%);
+
+    background: var(--red);
+
+    box-shadow:
+        0 0 10px var(--red);
+
+    transition: width .3s ease;
+}
+
+
+nav ul li a:hover {
+
+    color: white;
+
+    background:
+        rgba(255,255,255,.05);
+
+    transform: translateY(-2px);
+}
+
+
+nav ul li a:hover::before,
+nav ul li a.active::before {
+
+    width: 65%;
+}
+
+
+nav ul li a.active {
+
+    color: #fff;
+
+    background:
+        rgba(255,55,55,.09);
+
+    text-shadow:
+        0 0 12px rgba(255,60,60,.5);
+}
+
+
+/* =========================================================
+   PROFILE + MUSIC
+   ========================================================= */
+
+.profile-button {
+
+    position: absolute;
+
+    right: 20px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.profile-button img {
+
+    width: 42px;
+    height: 42px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 2px solid var(--red);
+
+    box-shadow:
+        0 0 0 3px rgba(255,60,60,.08),
+        0 0 18px rgba(255,40,40,.35);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+
+.profile-button img:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 0 4px rgba(255,60,60,.12),
+        0 0 25px rgba(255,40,40,.65);
+}
+
+
+#musicToggle {
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid rgba(255,255,255,.1);
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.05);
+
+    color: #fff;
+
+    cursor: pointer;
+
+    transition:
+        transform .3s ease,
+        color .3s ease,
+        background .3s ease;
+}
+
+
+#musicToggle:hover {
+
+    color: var(--red);
+
+    background:
+        rgba(255,50,50,.1);
+
+    transform:
+        scale(1.08)
+        rotate(8deg);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+header {
+
+    position: relative;
+
+    text-align: center;
+
+    padding:
+        clamp(45px, 7vw, 90px)
+        20px
+        45px;
+
+    max-width: 1000px;
+
+    margin: auto;
+}
+
+
+header::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    left: 50%;
+    top: 20px;
+
+    transform: translateX(-50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,50,50,.12),
+            transparent 70%
+        );
+
+    filter: blur(10px);
+
+    pointer-events: none;
+}
+
+
+header img {
+
+    position: relative;
+
+    width: clamp(90px, 13vw, 150px);
+
+    margin-bottom: 20px;
+
+    filter:
+        drop-shadow(
+            0 0 18px rgba(255,50,50,.35)
+        );
+
+    animation:
+        logoFloat 5s ease-in-out infinite;
+}
+
+
+@keyframes logoFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+header h1 {
+
+    margin:
+        0 0 15px;
+
+    font-size:
+        clamp(30px, 5vw, 48px);
+
+    line-height: 1.1;
+
+    letter-spacing: -1px;
+
+    color: #fff;
+
+    text-shadow:
+        0 0 25px rgba(255,50,50,.35);
+}
+
+
+header h1::after {
+
+    content: "";
+
+    display: block;
+
+    width: 70px;
+
+    height: 3px;
+
+    margin: 15px auto 0;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--red),
+            var(--gold),
+            var(--red)
+        );
+
+    box-shadow:
+        0 0 12px rgba(255,50,50,.5);
+}
+
+
+#intro {
+
+    position: relative;
+
+    max-width: 720px;
+
+    margin: auto;
+
+    color: var(--muted);
+
+    font-size:
+        clamp(15px, 2vw, 19px);
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.member-cards {
+
+    width: min(1250px, 92%);
+
+    margin:
+        0 auto 70px;
+}
+
+
+/* =========================================================
+   TOP MEMBER CARD
+   ========================================================= */
+
+.member-card-wrapper {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-bottom: 45px;
+}
+
+
+/* =========================================================
+   MEMBER CARD
+   ========================================================= */
+
+.member-card {
+
+    position: relative;
+
+    width: min(100%, 360px);
+
+    padding: 28px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25,30,40,.88),
+            rgba(6,9,14,.94)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.09);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        var(--shadow),
+        0 0 25px rgba(255,50,50,.12);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        border-color .4s ease,
+        box-shadow .4s ease;
+}
+
+
+/* animated light */
+
+.member-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -100px;
+    right: -80px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,50,50,.25),
+            transparent 70%
+        );
+
+    transition:
+        transform .5s ease;
+}
+
+
+.member-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        rgba(255,60,60,.35);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.55),
+        0 0 35px rgba(255,50,50,.22);
+}
+
+
+.member-card:hover::before {
+
+    transform:
+        scale(1.5);
+}
+
+
+.member-card h2 {
+
+    position: relative;
+
+    margin:
+        0 0 22px;
+
+    font-size: 24px;
+
+    color: #fff;
+
+    letter-spacing: .5px;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.member-card form {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 10px;
+}
+
+
+.member-card input,
+.member-card textarea {
+
+    width: 100%;
+
+    padding:
+        13px 15px;
+
+    margin: 0;
+
+    border:
+        1px solid rgba(255,255,255,.09);
+
+    border-radius: 12px;
+
+    background:
+        rgba(0,0,0,.38);
+
+    color: #fff;
+
+    font-size: 15px;
+
+    font-family: inherit;
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+}
+
+
+.member-card textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+
+.member-card input::placeholder,
+.member-card textarea::placeholder {
+
+    color: #6f7782;
+}
+
+
+.member-card input:focus,
+.member-card textarea:focus {
+
+    outline: none;
+
+    border-color:
+        rgba(255,60,60,.65);
+
+    background:
+        rgba(255,50,50,.045);
+
+    box-shadow:
+        0 0 0 3px rgba(255,50,50,.08),
+        0 0 18px rgba(255,50,50,.12);
+}
+
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
+.member-card button,
+.logout-btn {
+
+    border: 0;
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+
+.member-card button {
+
+    width: 100%;
+
+    padding: 13px 18px;
+
+    margin-top: 4px;
+
+    border-radius: 12px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4c4c,
+            #b71919
+        );
+
+    box-shadow:
+        0 8px 20px rgba(255,40,40,.2);
+}
+
+
+.member-card button:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 12px 28px rgba(255,40,40,.35);
+}
+
+
+.member-card button:active {
+
+    transform:
+        scale(.98);
+}
+
+
+/* =========================================================
+   SUGGESTION GRID
+   ========================================================= */
+
+.suggestions-wrapper {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(290px, 1fr)
+        );
+
+    gap: 24px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   SUGGESTION CARD
+   ========================================================= */
+
+.suggestion-card {
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 24px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(22,27,38,.88),
+            rgba(5,8,13,.94)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.4);
+
+    backdrop-filter:
+        blur(16px);
+
+    -webkit-backdrop-filter:
+        blur(16px);
+
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        border-color .3s ease,
+        box-shadow .4s ease;
+}
+
+
+.suggestion-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--red),
+            var(--gold),
+            transparent
+        );
+
+    transform:
+        scaleX(.3);
+
+    transform-origin:
+        center;
+
+    transition:
+        transform .4s ease;
+}
+
+
+.suggestion-card:hover {
+
+    transform:
+        translateY(-7px);
+
+    border-color:
+        rgba(255,60,60,.25);
+
+    box-shadow:
+        0 25px 55px rgba(0,0,0,.55),
+        0 0 25px rgba(255,50,50,.12);
+}
+
+
+.suggestion-card:hover::before {
+
+    transform:
+        scaleX(1);
+}
+
+
+.suggestion-title {
+
+    margin:
+        0 0 8px;
+
+    color: #fff;
+
+    font-size:
+        clamp(21px, 2vw, 26px);
+
+    line-height: 1.2;
+}
+
+
+.suggestion-meta {
+
+    margin-bottom: 18px;
+
+    color: #747d89;
+
+    font-size: 13px;
+
+    font-style: normal;
+}
+
+
+.suggestion-desc {
+
+    padding:
+        14px 16px;
+
+    color: #d7dce2;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    background:
+        rgba(255,255,255,.025);
+
+    border-left:
+        3px solid var(--red);
+
+    border-radius:
+        0 10px 10px 0;
+}
+
+
+/* =========================================================
+   RESULT BAR
+   ========================================================= */
+
+.result-bar {
+
+    position: relative;
+
+    height: 9px;
+
+    margin-top: 16px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255,255,255,.08);
+}
+
+
+.result-fill {
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    transition:
+        width 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+
+.result-fill.yes {
+
+    background:
+        linear-gradient(
+            90deg,
+            #159447,
+            #48e184
+        );
+
+    box-shadow:
+        0 0 12px rgba(60,220,120,.35);
+}
+
+
+.result-fill.no {
+
+    background:
+        linear-gradient(
+            90deg,
+            #9d2020,
+            #ff4646
+        );
+
+    box-shadow:
+        0 0 12px rgba(255,50,50,.35);
+}
+
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+.logout-btn {
+
+    padding:
+        10px 18px;
+
+    color: #fff;
+
+    border:
+        1px solid rgba(255,80,80,.3);
+
+    border-radius: 999px;
+
+    background:
+        rgba(255,60,60,.12);
+}
+
+
+.logout-btn:hover {
+
+    color: #fff;
+
+    background:
+        var(--red);
+
+    border-color:
+        var(--red);
+
+    box-shadow:
+        0 0 20px rgba(255,50,50,.35);
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+
+    position: relative;
+
+    margin-top: 70px;
+
+    padding:
+        35px 20px;
+
+    text-align: center;
+
+    background:
+        rgba(2,4,7,.82);
+
+    border-top:
+        1px solid rgba(255,255,255,.07);
+
+    backdrop-filter:
+        blur(14px);
+}
+
+
+footer h2 {
+
+    margin-top: 0;
+
+    color: #fff;
+}
+
+
+footer p {
+
+    color: #7f8792;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    body {
+        padding-top: 74px;
+    }
+
+    nav {
+        min-height: 62px;
+
+        padding:
+            9px 75px 9px 10px;
+    }
+
+    nav ul {
+        gap: 2px;
+    }
+
+    nav ul li a {
+
+        padding:
+            8px 8px;
+
+        font-size: 13px;
+    }
+
+    .profile-button {
+        right: 12px;
+    }
+
+    .profile-button img {
+        width: 38px;
+        height: 38px;
+    }
+
+    #musicToggle {
+        display: none;
+    }
+
+    .member-cards {
+        width: min(94%, 700px);
+    }
+
+    .suggestions-wrapper {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding-top: 65px;
+
+        background-attachment:
+            scroll;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE NAV
+    ----------------------------------------- */
+
+    nav {
+
+        min-height: 58px;
+
+        justify-content:
+            flex-start;
+
+        padding:
+            8px 62px 8px 8px;
+
+        overflow-x: auto;
+
+        scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+        display: none;
+    }
+
+
+    nav ul {
+
+        flex-wrap: nowrap;
+
+        justify-content:
+            flex-start;
+
+        gap: 3px;
+
+        min-width:
+            max-content;
+    }
+
+
+    nav ul li a {
+
+        padding:
+            8px 9px;
+
+        font-size:
+            12px;
+    }
+
+
+    .profile-button {
+
+        right: 8px;
+
+        padding-left: 6px;
+
+        background:
+            rgba(3,5,8,.8);
+
+        border-radius: 20px;
+    }
+
+
+    .profile-button img {
+
+        width: 36px;
+        height: 36px;
+    }
+
+
+    /* -----------------------------------------
+       HEADER
+    ----------------------------------------- */
+
+    header {
+
+        padding:
+            40px 16px 30px;
+    }
+
+
+    header img {
+
+        width: 90px;
+    }
+
+
+    header h1 {
+
+        font-size: 30px;
+    }
+
+
+    #intro {
+
+        font-size: 15px;
+
+        line-height: 1.65;
+    }
+
+
+    /* -----------------------------------------
+       CONTENT
+    ----------------------------------------- */
+
+    .member-cards {
+
+        width: calc(100% - 24px);
+
+        margin-bottom: 45px;
+    }
+
+
+    .member-card-wrapper {
+
+        margin-bottom: 30px;
+    }
+
+
+    .member-card {
+
+        width: 100%;
+
+        padding: 20px;
+
+        border-radius: 17px;
+    }
+
+
+    .suggestions-wrapper {
+
+        grid-template-columns:
+            1fr;
+
+        gap: 16px;
+    }
+
+
+    .suggestion-card {
+
+        padding: 20px;
+
+        border-radius: 17px;
+    }
+
+
+    .suggestion-title {
+
+        font-size: 21px;
+    }
+
+
+    .suggestion-desc {
+
+        font-size: 14px;
+
+        line-height: 1.65;
+    }
+
+
+    /* -----------------------------------------
+       ELEMENTAL BORDER
+    ----------------------------------------- */
+
+    body::before {
+
+        opacity: .45;
+
+        filter: blur(8px);
+    }
+
+
+    body::after {
+
+        inset: 3px;
+
+        opacity: .55;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    nav ul li a {
+
+        padding:
+            7px 7px;
+
+        font-size:
+            11px;
+    }
+
+
+    header h1 {
+
+        font-size: 27px;
+    }
+
+
+    .member-card {
+
+        padding: 17px;
+    }
+
+
+    .suggestion-card {
+
+        padding: 17px;
+    }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+   Don't require hover to understand the interface.
+   ========================================================= */
+
+@media (hover: none) {
+
+    .member-card:hover,
+    .suggestion-card:hover {
+
+        transform: none;
+    }
+
+
+    nav ul li a:hover {
+
+        transform: none;
+
+        background: transparent;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   Accessibility
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: .01ms !important;
+    }
+}

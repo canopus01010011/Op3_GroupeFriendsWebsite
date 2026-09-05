@@ -1,0 +1,63 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+uploads/.env
+
+# Runtime state and logs
+*.log
+security.log
+rate_limits/
+
+# User-generated or potentially personal media
+uploads/*
+uploades/*
+profiles/*
+sounds/*
+stickers/user_*/
+messages/uploads/*
+messages/uploades/*
+messages/profiles/*
+messages/stickers/user_*/
+messages/chat_uploads/*
+
+# Keep directory placeholders without committing content
+!uploads/.gitkeep
+!uploades/.gitkeep
+!profiles/.gitkeep
+!profiles/.htaccess
+!profiles/default-avatar.jpg
+!sounds/.gitkeep
+!stickers/.gitkeep
+!stickers/user_*/.gitkeep
+!messages/uploads/.gitkeep
+!messages/uploades/.gitkeep
+!messages/profiles/.gitkeep
+!messages/profiles/.htaccess
+!messages/stickers/user_*/.gitkeep
+!messages/stickers/user_*/.htaccess
+!messages/chat_uploads/.gitkeep
+
+# Keep upload execution protections
+!uploads/.htaccess
+!uploades/.htaccess
+!messages/uploads/.htaccess
+!messages/uploades/.htaccess
+
+# OS/editor/tooling files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archives, dumps, and local backups
+*.sql
+!database/schema.sql
+*.sql.gz
+*.bak
+*.old
+*.zip
+*.tar
+*.tar.gz

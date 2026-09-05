@@ -1,0 +1,9 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#dff3ff" stroke-width="6">
+<circle cx="100" cy="100" r="65"/>
+<circle cx="100" cy="100" r="4" fill="#dff3ff"/>
+<polygon points="100,45 112,100 100,95" fill="#ff3b30" stroke="none"/>
+<polygon points="100,155 88,100 100,105" fill="#dff3ff" stroke="none"/>
+<text x="100" y="30" fill="#dff3ff" font-size="14" text-anchor="middle" font-family="sans-serif" stroke="none">N</text>
+</g>
+</svg>

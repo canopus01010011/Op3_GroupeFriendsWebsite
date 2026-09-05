@@ -1,0 +1,1410 @@
+/* =========================================================
+   CHAT FEATURE ADD-ONS — load after style.css
+   ========================================================= */
+
+.hidden { display: none !important; }
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .82);
+}
+.modal-content {
+    width: min(100%, 500px);
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px;
+    background: #12121a;
+    color: #fff;
+    box-shadow: 0 24px 70px rgba(0,0,0,.55);
+}
+.close-btn {
+    float: right;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 28px;
+    line-height: 1;
+}
+.close-btn:hover { color: #fff; }
+
+/* ---------- toolbar ---------- */
+.toolbar-btn {
+    flex-shrink: 0;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.05);
+    color: #eee;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease;
+}
+.toolbar-btn:hover { background: rgba(255,60,60,.15); transform: translateY(-2px); }
+
+.header-icon-btn {
+    margin-left: auto;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* ---------- picker panels (GIF / stickers / sounds / folders) ---------- */
+.picker-panel {
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 12px 16px;
+    background: rgba(8,8,12,.85);
+    border-top: 1px solid rgba(255,60,60,.15);
+}
+.picker-panel input[type="text"] {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 10px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.05);
+    color: #fff;
+}
+.picker-tabs { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.picker-tab {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: transparent;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 13px;
+}
+.picker-tab.active { background: rgba(255,60,60,.2); color: #fff; border-color: rgba(255,60,60,.4); }
+.picker-tab-cta { margin-left: auto; background: rgba(255,215,0,.12); color: #ffd700; border-color: rgba(255,215,0,.3); }
+.picker-hint { font-size: 13px; color: #999; }
+.picker-error { color: #888; font-size: 13px; padding: 10px 0; }
+
+.picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 8px;
+}
+.picker-grid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: rgba(255,255,255,.03);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform .15s ease;
+}
+.picker-grid img:hover { transform: scale(1.08); }
+
+.sound-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+.sound-tile {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 10px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.04);
+    color: #eee;
+    font-size: 12px;
+    cursor: pointer;
+}
+.sound-tile:hover { background: rgba(255,60,60,.15); }
+
+/* ---------- chat bubble additions ---------- */
+.chat-gif, .chat-sticker {
+    display: block;
+    max-width: 220px;
+    max-height: 220px;
+    margin-top: 6px;
+    border-radius: 12px;
+}
+.chat-sticker { max-width: 140px; max-height: 140px; background: none; box-shadow: none; }
+
+.file-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 260px;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    color: #fff;
+    text-decoration: none;
+}
+.file-chip:hover { background: rgba(255,60,60,.12); }
+.file-chip-icon { font-size: 22px; }
+.file-chip-info { display: flex; flex-direction: column; overflow: hidden; }
+.file-chip-name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+.file-chip-size { font-size: 11px; color: #999; }
+.file-chip-dl { margin-left: auto; text-decoration: none; color: #ffd700; font-size: 16px; }
+
+.voice-note, .meme-sound-msg { margin-top: 8px; }
+.audio-player {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    width: min(360px, 100%);
+    padding: 9px 10px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,60,60,.08));
+}
+.audio-player audio { display: none; }
+.audio-player button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    cursor: pointer;
+}
+.audio-player .audio-play { background: #ff3b30; font-size: 15px; }
+.audio-progress { width: 100%; accent-color: #ff4c4c; cursor: pointer; }
+.audio-time { min-width: 70px; color: #bbb; font-size: 11px; text-align: right; }
+.reply-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    border-left: 3px solid #ff4c4c;
+    background: rgba(255,255,255,.04);
+    color: #ddd;
+    font-size: 12px;
+}
+.reply-preview strong { color: #ffd5d5; }
+.reply-preview div div { max-width: 70vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #aaa; }
+.reply-preview button { border: 0; background: none; color: #fff; font-size: 22px; cursor: pointer; }
+.reply-quote {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 360px);
+    text-align: left;
+    margin: 5px 0 7px;
+    padding: 6px 9px;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 3px solid #ff4c4c;
+    border-radius: 5px;
+    background: rgba(255,255,255,.06);
+    color: #bbb;
+    font-size: 12px;
+    cursor: pointer;
+}
+.reply-quote:hover { background: rgba(255,76,76,.15); }
+.reply-quote-label { color: #ffd5d5; font-weight: 700; }
+.reply-quote-content { overflow: hidden; margin-top: 3px; white-space: nowrap; text-overflow: ellipsis; }
+.reply-highlight { animation: replyHighlight 1.8s ease; }
+@keyframes replyHighlight {
+    0%, 100% { box-shadow: 0 0 0 rgba(255,76,76,0); }
+    25%, 70% { box-shadow: 0 0 0 4px rgba(255,76,76,.55); }
+}
+.reply-btn { margin-top: 4px; border: 0; background: none; color: #ffd0d0; cursor: pointer; font-size: 12px; }
+.reply-selected { outline: 2px solid rgba(255,76,76,.65); outline-offset: 3px; }
+
+/* Keep reactions available on touch screens as well as hover devices. */
+.msg-reactions.hidden,
+.msg-reactions { display: flex !important; }
+.msg-reactions { margin-top: 8px; }
+
+.save-to-folder-btn {
+    margin-top: 4px;
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 13px;
+    opacity: .6;
+}
+.save-to-folder-btn:hover { opacity: 1; }
+
+/* ---------- folders ---------- */
+.folder-grid { display: flex; flex-direction: column; gap: 6px; }
+.folder-tile {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    cursor: pointer;
+    color: #eee;
+}
+.folder-tile:hover { background: rgba(255,215,0,.08); }
+.folder-count { margin-left: auto; color: #999; font-size: 12px; }
+
+.folder-items { padding-top: 6px; }
+.back-btn { background: none; border: none; color: #ffd700; cursor: pointer; font-size: 13px; margin-bottom: 8px; }
+.folder-items-grid { display: flex; flex-direction: column; gap: 6px; }
+.folder-item-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.03);
+    font-size: 13px;
+}
+.folder-item-row a { color: #fff; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.folder-item-row span { color: #999; font-size: 11px; }
+.remove-item-btn { background: none; border: none; color: #ff5252; cursor: pointer; }
+
+/* ---------- popover (save-to-folder from a message) ---------- */
+.popover {
+    position: absolute;
+    z-index: 9999;
+    min-width: 180px;
+    padding: 8px;
+    border-radius: 10px;
+    background: #12121a;
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+.popover-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; max-height: 180px; overflow-y: auto; }
+.popover-item { text-align: left; background: none; border: none; color: #eee; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.popover-item:hover { background: rgba(255,60,60,.15); }
+#folderPickerNewBtn { width: 100%; background: rgba(255,215,0,.1); color: #ffd700; border: 1px solid rgba(255,215,0,.25); border-radius: 6px; padding: 6px; cursor: pointer; font-size: 12px; }
+
+/* ---------- sticker maker / sound recorder modals ---------- */
+.sticker-maker { text-align: center; }
+.sticker-maker-tabs { display: flex; gap: 8px; justify-content: center; margin: 10px 0; }
+.sm-tab { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.1); background: transparent; color: #ccc; cursor: pointer; }
+.sm-tab.active { background: rgba(255,60,60,.2); color: #fff; }
+.sm-tools { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.sm-tools button { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #eee; cursor: pointer; }
+.sm-tools button.active { background: #ff3b30; color: #fff; }
+.sm-hint { font-size: 12px; color: #999; width: 100%; }
+
+#stickerCanvas {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    background:
+        linear-gradient(45deg, #1a1a1a 25%, transparent 25%),
+        linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
+        linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #0b0b0d;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.save-sticker-cta {
+    margin-top: 14px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff4c4c, #c91e1e);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sound-record-controls { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+.sound-record-controls button {
+    padding: 10px 16px; border-radius: 10px; border: none;
+    background: rgba(255,60,60,.2); color: #fff; cursor: pointer;
+}
+#soundLabelInput, #soundUploadInput {
+    width: 100%; margin: 6px 0; padding: 10px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff;
+}
+
+
+/* =========================================================
+   MOBILE CHAT INPUT FIX
+   Prevent bottom navigation / browser safe-area overlap
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Make the chat page use the full viewport */
+body {
+    min-height: 100dvh;
+}
+
+/* ---------------------------------------------------------
+   Chat main layout
+   --------------------------------------------------------- */
+
+.chat-main {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Messages must be able to shrink and scroll */
+.chat-messages {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1 1 auto;
+}
+
+/* ---------------------------------------------------------
+   Desktop input
+   --------------------------------------------------------- */
+
+.chat-input {
+    position: relative;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    flex-shrink: 0;
+
+    padding: 10px;
+
+    background: rgba(10, 10, 15, 0.96);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-sizing: border-box;
+}
+
+/* Message input should actually be allowed to shrink */
+#messageInput {
+    min-width: 0;
+    flex: 1 1 auto;
+
+    height: 42px;
+    padding: 0 14px;
+
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+
+    outline: none;
+}
+
+#messageInput:focus {
+    border-color: rgba(255, 215, 0, 0.5);
+    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.08);
+}
+
+#messageInput::placeholder {
+    color: #888;
+}
+
+/* Send + record buttons */
+#recordBtn,
+.chat-input > button[type="submit"] {
+    flex: 0 0 auto;
+
+    height: 42px;
+    border-radius: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    cursor: pointer;
+}
+
+/* Send button */
+.chat-input > button[type="submit"] {
+    padding: 0 16px;
+
+    background: linear-gradient(135deg, #ff4c4c, #d92323);
+    color: #fff;
+
+    font-weight: 700;
+}
+
+/* Record */
+#recordBtn {
+    width: 42px;
+    padding: 0;
+
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .chat-input {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .toolbar-btn {
+        height: 40px;
+        padding: 0 10px;
+    }
+
+    #messageInput,
+    #recordBtn,
+    .chat-input > button[type="submit"] {
+        height: 40px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    /* The chat itself should fill the available screen */
+    .chat-container {
+        height: calc(100dvh - 60px);
+        min-height: 0;
+    }
+
+    .chat-main {
+        height: 100%;
+        min-height: 0;
+    }
+
+    /* Messages take all available space */
+    .chat-messages {
+        flex: 1 1 auto;
+        min-height: 0;
+
+        padding-bottom: 12px;
+
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /*
+       IMPORTANT:
+       Keep the input inside the chat layout instead of
+       position: fixed. This prevents it from covering
+       the keyboard / messages / bottom browser area.
+    */
+    .chat-input {
+        position: relative;
+        bottom: auto;
+        left: auto;
+
+        width: 100%;
+
+        padding:
+            7px
+            7px
+            calc(7px + env(safe-area-inset-bottom));
+
+        gap: 5px;
+
+        background: rgba(8, 8, 12, 0.98);
+
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+        z-index: 500;
+    }
+
+    /*
+       Smaller toolbar buttons so everything fits
+       on narrow phones.
+    */
+    .toolbar-btn {
+        width: 36px;
+        height: 38px;
+
+        padding: 0;
+
+        border-radius: 10px;
+
+        font-size: 12px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+    }
+
+    /*
+       GIF is text rather than an icon, so make sure
+       it doesn't become too wide.
+    */
+    #gifBtn {
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    /*
+       Message field
+    */
+    #messageInput {
+        min-width: 0;
+        width: auto;
+        flex: 1 1 0;
+
+        height: 38px;
+
+        padding: 0 10px;
+
+        font-size: 14px;
+
+        border-radius: 10px;
+    }
+
+    /*
+       Record button
+    */
+    #recordBtn {
+        width: 38px;
+        height: 38px;
+
+        flex: 0 0 38px;
+
+        padding: 0;
+
+        border-radius: 10px;
+    }
+
+    /*
+       Send button
+    */
+    .chat-input > button[type="submit"] {
+        height: 38px;
+
+        padding: 0 12px;
+
+        border-radius: 10px;
+
+        flex: 0 0 auto;
+
+        font-size: 13px;
+    }
+
+    /* Panels should not consume the entire phone */
+    .picker-panel {
+        max-height: 35dvh;
+
+        padding: 10px;
+
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .picker-grid {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(65px, 1fr)
+        );
+    }
+
+    .sound-grid {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(90px, 1fr)
+        );
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 430px) {
+
+    .chat-input {
+        gap: 4px;
+
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .toolbar-btn {
+        width: 34px;
+        height: 36px;
+
+        font-size: 11px;
+    }
+
+    #messageInput {
+        height: 36px;
+
+        font-size: 13px;
+
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    #recordBtn {
+        width: 36px;
+        height: 36px;
+
+        flex-basis: 36px;
+    }
+
+    .chat-input > button[type="submit"] {
+        height: 36px;
+
+        padding: 0 10px;
+
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 360px) {
+
+    /*
+       Hide less-important toolbar buttons to prevent
+       the message input from becoming microscopic.
+    */
+   
+
+    .toolbar-btn {
+        width: 36px;
+    }
+
+    #messageInput {
+        flex: 1 1 0;
+    }
+}
+
+
+/* =========================================================
+   IOS / SAFARI KEYBOARD + SAFE AREA
+   ========================================================= */
+
+@supports (padding: env(safe-area-inset-bottom)) {
+
+    @media (max-width: 700px) {
+
+        .chat-input {
+            padding-bottom:
+                calc(7px + env(safe-area-inset-bottom));
+        }
+    }
+}
+
+
+/* =========================================================
+   MOBILE MODALS
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .modal {
+        padding: 15px;
+
+        box-sizing: border-box;
+
+        align-items: center;
+    }
+
+    .modal-content {
+        width: min(100%, 500px);
+        max-height: 90dvh;
+
+        overflow-y: auto;
+
+        box-sizing: border-box;
+    }
+
+    #stickerCanvas {
+        width: min(100%, 400px);
+        height: auto;
+    }
+
+    .sticker-maker-tabs {
+        flex-wrap: wrap;
+    }
+
+    .sm-tools {
+        gap: 6px;
+    }
+
+    .save-sticker-cta {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+   ========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .toolbar-btn:hover,
+    .picker-grid img:hover,
+    .sound-tile:hover {
+        transform: none;
+    }
+
+    .toolbar-btn,
+    #recordBtn,
+    .chat-input > button[type="submit"] {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   CHAT — FINAL VIEWPORT / SCROLL / INPUT LAYOUT
+   ========================================================= */
+
+/*
+   IMPORTANT:
+   The navbar is fixed at the top.
+   The chat occupies ONLY the remaining viewport.
+*/
+
+html,
+body {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+/*
+   style.css already gives body padding-top equal to the navbar.
+   Keep that so the chat starts below the navbar.
+*/
+
+
+/*
+   The chat page itself must be a real flex column.
+*/
+.chat-page {
+    width: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+/*
+   Chat container fills the remaining page.
+*/
+.chat-page .chat-container {
+    width: 100%;
+    height: auto !important;
+    min-height: 0;
+
+    flex: 1 1 auto;
+
+    display: flex;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.chat-page .chat-sidebar {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================================
+   MAIN CHAT
+   ========================================================= */
+
+.chat-page .chat-main {
+    min-width: 0;
+    min-height: 0;
+
+    height: 100%;
+
+    flex: 1 1 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   CHAT HEADER
+   ========================================================= */
+
+.chat-page .chat-header {
+    flex: 0 0 auto;
+}
+
+/* =========================================================
+   MESSAGES
+   ========================================================= */
+
+.chat-page .chat-messages {
+    min-width: 0;
+    min-height: 0;
+
+    flex: 1 1 auto;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    -webkit-overflow-scrolling: touch;
+
+    overscroll-behavior: contain;
+}
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.chat-page .chat-input {
+    position: relative !important;
+
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+
+    z-index: 500;
+
+    box-sizing: border-box;
+}
+
+/*
+   Make sure the message input can shrink.
+*/
+.chat-page #messageInput {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+/*
+   Buttons must never shrink away.
+*/
+.chat-page .chat-input button,
+.chat-page .toolbar-btn,
+.chat-page #recordBtn {
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   PICKER PANELS
+   ========================================================= */
+
+.chat-page .picker-panel {
+    position: relative;
+
+    width: 100%;
+
+    flex: 0 0 auto;
+
+    max-height: min(320px, 35dvh);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================================
+   DESKTOP
+   ========================================================= */
+
+@media (min-width: 701px) {
+
+    .chat-page .chat-container {
+        flex-direction: row;
+    }
+
+    .chat-page .chat-sidebar {
+        width: 275px;
+        flex: 0 0 275px;
+    }
+
+    .chat-page .chat-main {
+        width: calc(100% - 275px);
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) and (min-width: 701px) {
+
+    .chat-page .chat-sidebar {
+        width: 220px;
+        flex-basis: 220px;
+    }
+
+    .chat-page .chat-main {
+        width: calc(100% - 220px);
+    }
+
+    .chat-page .chat-messages {
+        padding: 16px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    /*
+       Mobile chat is:
+       NAV
+        ↓
+       DM horizontal list
+        ↓
+       chat header
+        ↓
+       scrollable messages
+        ↓
+       input
+    */
+
+    .chat-page {
+        height: calc(100dvh - var(--nav-height));
+        min-height: 0;
+    }
+
+    .chat-page .chat-container {
+        height: 100% !important;
+        min-height: 0;
+
+        flex: 1 1 auto;
+
+        flex-direction: column;
+
+        overflow: hidden;
+    }
+
+    /* -----------------------------------------------------
+       DM LIST
+       ----------------------------------------------------- */
+
+    .chat-page .chat-sidebar {
+        width: 100%;
+        height: 72px;
+        min-height: 72px;
+
+        flex: 0 0 72px;
+
+        display: flex;
+        flex-direction: row;
+
+        padding: 8px;
+
+        gap: 8px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        -webkit-overflow-scrolling: touch;
+
+        border-right: none;
+    }
+
+    .chat-page .chat-user {
+        min-width: 54px;
+        width: 54px;
+        height: 54px;
+
+        flex: 0 0 54px;
+
+        padding: 3px;
+
+        justify-content: center;
+    }
+
+    .chat-page .chat-user span {
+        display: none;
+    }
+
+    .chat-page .chat-user img {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* -----------------------------------------------------
+       MAIN
+       ----------------------------------------------------- */
+
+    .chat-page .chat-main {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        flex: 1 1 auto;
+
+        overflow: hidden;
+    }
+
+    /* -----------------------------------------------------
+       HEADER
+       ----------------------------------------------------- */
+
+    .chat-page .chat-header {
+        min-height: 62px;
+        height: 62px;
+
+        flex: 0 0 62px;
+
+        padding: 8px 12px;
+    }
+
+    .chat-page .chat-header img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .chat-page .chat-header h2 {
+        font-size: 16px;
+    }
+
+    /* -----------------------------------------------------
+       MESSAGES
+       ----------------------------------------------------- */
+
+    .chat-page .chat-messages {
+        min-height: 0;
+
+        flex: 1 1 auto;
+
+        padding: 12px 10px;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        -webkit-overflow-scrolling: touch;
+
+        overscroll-behavior: contain;
+    }
+
+    /* -----------------------------------------------------
+       INPUT
+       ----------------------------------------------------- */
+
+    .chat-page .chat-input {
+        width: 100%;
+
+        min-height: 52px;
+
+        flex: 0 0 auto;
+
+        padding:
+            7px
+            7px
+            calc(7px + env(safe-area-inset-bottom));
+
+        gap: 5px;
+
+        background: rgba(8,8,12,.98);
+
+        border-top:
+            1px solid rgba(255,255,255,.1);
+
+        z-index: 1000;
+    }
+
+    /*
+       Toolbar buttons
+    */
+
+    .chat-page .toolbar-btn {
+        width: 36px;
+        height: 38px;
+
+        min-width: 36px;
+
+        padding: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex: 0 0 36px;
+
+        border-radius: 10px;
+
+        font-size: 12px;
+    }
+
+    #gifBtn {
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    /*
+       Message input
+    */
+
+    .chat-page #messageInput {
+        width: auto;
+        min-width: 0;
+
+        height: 38px;
+
+        flex: 1 1 0;
+
+        padding: 0 10px;
+
+        font-size: 14px;
+
+        border-radius: 10px;
+    }
+
+    /*
+       Voice button
+    */
+
+    .chat-page #recordBtn {
+        width: 38px;
+        height: 38px;
+
+        min-width: 38px;
+
+        flex: 0 0 38px;
+
+        padding: 0;
+
+        border-radius: 10px;
+    }
+
+    /*
+       Send button
+    */
+
+    .chat-page .chat-input > button[type="submit"] {
+        height: 38px;
+
+        flex: 0 0 auto;
+
+        padding: 0 12px;
+
+        border-radius: 10px;
+
+        font-size: 13px;
+    }
+
+    /* -----------------------------------------------------
+       PICKERS
+       ----------------------------------------------------- */
+
+    .chat-page .picker-panel {
+        width: 100%;
+
+        max-height: 35dvh;
+
+        padding: 10px;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .chat-page .picker-grid {
+        grid-template-columns:
+            repeat(auto-fill, minmax(65px, 1fr));
+    }
+
+    .chat-page .sound-grid {
+        grid-template-columns:
+            repeat(auto-fill, minmax(90px, 1fr));
+    }
+}
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 430px) {
+
+    .chat-page .chat-input {
+        gap: 4px;
+
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .chat-page .toolbar-btn {
+        width: 34px;
+        height: 36px;
+
+        min-width: 34px;
+
+        flex-basis: 34px;
+
+        font-size: 11px;
+    }
+
+    .chat-page #messageInput {
+        height: 36px;
+
+        font-size: 13px;
+
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .chat-page #recordBtn {
+        width: 36px;
+        height: 36px;
+
+        min-width: 36px;
+
+        flex-basis: 36px;
+    }
+
+    .chat-page .chat-input > button[type="submit"] {
+        height: 36px;
+
+        padding: 0 10px;
+
+        font-size: 12px;
+    }
+}
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 360px) {
+
+    .chat-page .toolbar-btn {
+        width: 32px;
+        min-width: 32px;
+        flex-basis: 32px;
+    }
+
+    .chat-page #recordBtn {
+        width: 34px;
+        min-width: 34px;
+        flex-basis: 34px;
+    }
+
+    .chat-page .chat-input > button[type="submit"] {
+        padding: 0 8px;
+    }
+}
+
+/* =========================================================
+   TOUCH
+   ========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .toolbar-btn:hover,
+    .picker-grid img:hover,
+    .sound-tile:hover {
+        transform: none;
+    }
+
+    .toolbar-btn,
+    #recordBtn,
+    .chat-input > button[type="submit"] {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* =========================================================
+   MOBILE MODALS
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .modal {
+        padding: 15px;
+        align-items: center;
+    }
+
+    .modal-content {
+        width: min(100%, 500px);
+        max-height: 90dvh;
+
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+
+    #stickerCanvas {
+        width: min(100%, 400px);
+        height: auto;
+    }
+
+    .sticker-maker-tabs {
+        flex-wrap: wrap;
+    }
+
+    .sm-tools {
+        gap: 6px;
+    }
+
+    .save-sticker-cta {
+        width: 100%;
+    }
+}

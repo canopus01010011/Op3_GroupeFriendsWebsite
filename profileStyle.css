@@ -1,0 +1,1656 @@
+/* =========================================================
+   OP3 PROFILE — MODERN / CINEMATIC / RESPONSIVE
+   Works with the exact profile.php structure
+========================================================= */
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+    --red: #ff4c4c;
+    --red-bright: #ff6970;
+    --gold: #ffd700;
+    --gold-soft: #ffe76a;
+
+    --bg: #05070b;
+    --bg-soft: #0b0f17;
+    --surface: rgba(18, 22, 31, 0.88);
+    --surface-light: rgba(255, 255, 255, 0.045);
+
+    --text: #f5f5f5;
+    --text-muted: #a7adb8;
+
+    --border: rgba(255, 255, 255, 0.09);
+    --border-red: rgba(255, 76, 76, 0.35);
+    --border-gold: rgba(255, 215, 0, 0.25);
+
+    --shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45);
+
+    --glow-red:
+        0 0 30px rgba(255, 76, 76, 0.22);
+
+    --glow-gold:
+        0 0 25px rgba(255, 215, 0, 0.18);
+
+    --nav-height: 80px;
+}
+
+
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding-top: var(--nav-height);
+
+    min-height: 100vh;
+
+    font-family:
+        'Trebuchet MS',
+        'Segoe UI',
+        Arial,
+        sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 76, 76, 0.08),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 100% 50%,
+            rgba(255, 215, 0, 0.04),
+            transparent 30%
+        ),
+        linear-gradient(
+            rgba(3, 5, 9, 0.15),
+            rgba(3, 5, 9, 0.15)
+        ),
+        url("profilepagebg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+nav {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: var(--nav-height);
+
+    z-index: 9998;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 20px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5, 7, 11, 0.97),
+            rgba(5, 7, 11, 0.88)
+        );
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* subtle red line under navbar */
+
+nav::after {
+    content: "";
+
+    position: absolute;
+
+    left: 5%;
+    right: 5%;
+    bottom: -1px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 76, 76, 0.65),
+            rgba(255, 215, 0, 0.35),
+            transparent
+        );
+
+    pointer-events: none;
+}
+
+nav ul {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(8px, 1.5vw, 25px);
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+
+    flex-wrap: nowrap;
+}
+
+nav ul li {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+nav ul li a {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 4px;
+
+    color: var(--gold);
+
+    text-decoration: none;
+
+    font-size: clamp(13px, 1.1vw, 17px);
+    font-weight: 600;
+
+    letter-spacing: 0.3px;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+nav ul li a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--red),
+            var(--gold)
+        );
+
+    transform: translateX(-50%);
+
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: var(--red-bright);
+
+    text-shadow:
+        0 0 12px rgba(255, 76, 76, 0.45);
+
+    transform: translateY(-1px);
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+    width: 80%;
+}
+
+
+/* =========================================================
+   MUSIC BUTTON
+========================================================= */
+
+#musicToggle {
+    width: 40px;
+    height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background:
+        rgba(255, 255, 255, 0.04);
+
+    border:
+        1px solid rgba(255, 215, 0, 0.18);
+
+    border-radius: 50%;
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#musicToggle:hover {
+    color: var(--gold);
+
+    background:
+        rgba(255, 215, 0, 0.08);
+
+    transform: scale(1.1);
+
+    box-shadow:
+        0 0 18px rgba(255, 215, 0, 0.2);
+}
+
+
+/* =========================================================
+   PROFILE HEADER
+========================================================= */
+
+.profile-header {
+    position: relative;
+
+    width: min(900px, calc(100% - 30px));
+
+    margin: 45px auto 30px;
+
+    padding: 45px 25px 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 24, 34, 0.94),
+            rgba(8, 11, 17, 0.92)
+        );
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 28px;
+
+    box-shadow:
+        var(--shadow),
+        var(--glow-red);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    overflow: hidden;
+
+    animation:
+        profileAppear 0.7s ease both;
+}
+
+.profile-header::before {
+    content: "";
+
+    position: absolute;
+
+    top: -100px;
+    left: 50%;
+
+    width: 300px;
+    height: 200px;
+
+    transform: translateX(-50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 76, 76, 0.18),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+.profile-header::after {
+    content: "";
+
+    position: absolute;
+
+    left: 15%;
+    right: 15%;
+    bottom: 0;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--red),
+            var(--gold),
+            transparent
+        );
+}
+
+.profile-header form {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-header label {
+    position: relative;
+
+    display: block;
+
+    width: clamp(120px, 18vw, 175px);
+    height: clamp(120px, 18vw, 175px);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    padding: 5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold),
+            var(--red),
+            var(--gold)
+        );
+
+    box-shadow:
+        0 0 0 5px rgba(255, 215, 0, 0.05),
+        0 0 35px rgba(255, 76, 76, 0.28);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.profile-header label:hover {
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 0 7px rgba(255, 215, 0, 0.06),
+        0 0 50px rgba(255, 76, 76, 0.4);
+}
+
+.profile-header label::after {
+    content: "📷";
+
+    position: absolute;
+
+    right: 5px;
+    bottom: 5px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(5, 7, 11, 0.92);
+
+    border:
+        1px solid rgba(255, 215, 0, 0.35);
+
+    border-radius: 50%;
+
+    font-size: 15px;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.profile-header img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border:
+        3px solid #080b11;
+}
+
+.profile-header h1 {
+    margin: 22px 0 0;
+
+    color: var(--gold);
+
+    font-size: clamp(28px, 5vw, 48px);
+
+    line-height: 1.1;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 18px rgba(255, 215, 0, 0.18);
+}
+
+
+/* =========================================================
+   PROFILE HEADER ANIMATION
+========================================================= */
+
+@keyframes profileAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   SECTION BUTTONS
+========================================================= */
+
+.buttons {
+    width: min(1100px, calc(100% - 30px));
+
+    margin: 25px auto 35px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.buttons button {
+    min-height: 52px;
+
+    padding: 12px 14px;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.09);
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25, 29, 40, 0.95),
+            rgba(11, 14, 21, 0.95)
+        );
+
+    color: #e9ebef;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.buttons button:hover {
+    color: var(--gold);
+
+    transform: translateY(-4px);
+
+    border-color:
+        rgba(255, 76, 76, 0.4);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(38, 25, 29, 0.98),
+            rgba(16, 15, 20, 0.98)
+        );
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.4),
+        0 0 22px rgba(255, 76, 76, 0.13);
+}
+
+.buttons button:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+
+/* =========================================================
+   CONTENT SECTIONS
+========================================================= */
+
+.section {
+    width: min(1100px, calc(100% - 30px));
+
+    margin: 0 auto 35px;
+
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18, 22, 31, 0.94),
+            rgba(7, 10, 16, 0.94)
+        );
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 24px;
+
+    box-shadow:
+        var(--shadow);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    animation:
+        sectionAppear 0.4s ease both;
+}
+
+.section h2 {
+    position: relative;
+
+    margin: 0 0 25px;
+
+    padding-bottom: 15px;
+
+    color: var(--gold);
+
+    font-size: clamp(22px, 3vw, 30px);
+
+    text-align: center;
+
+    letter-spacing: 0.5px;
+}
+
+.section h2::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    width: 90px;
+    height: 2px;
+
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--red),
+            var(--gold)
+        );
+
+    border-radius: 10px;
+}
+
+@keyframes sectionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   GENERIC CARDS
+========================================================= */
+
+.card {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 52px;
+
+    margin: 10px 0;
+
+    padding: 13px 18px;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(255, 255, 255, 0.035),
+            rgba(255, 255, 255, 0.015)
+        );
+
+    border:
+        1px solid rgba(255, 255, 255, 0.06);
+
+    border-radius: 13px;
+
+    color: #e5e7eb;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateX(5px);
+
+    border-color:
+        rgba(255, 76, 76, 0.3);
+
+    background:
+        rgba(255, 76, 76, 0.055);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.card strong {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   ALBUM GALLERY
+========================================================= */
+
+.gallery {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(190px, 1fr)
+        );
+
+    gap: 18px;
+
+    align-items: stretch;
+}
+
+/*
+    Your current PHP places inline styles on the gallery
+    wrapper. These rules override them safely.
+*/
+
+.gallery > div {
+    position: relative !important;
+
+    display: block !important;
+
+    width: 100%;
+
+    height: 230px;
+
+    margin: 0 !important;
+
+    overflow: hidden;
+
+    border-radius: 16px;
+
+    background:
+        #090c12;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.gallery > div:hover {
+    transform: translateY(-6px);
+
+    border-color:
+        rgba(255, 76, 76, 0.35);
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(255, 76, 76, 0.12);
+}
+
+.gallery img,
+.gallery video {
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 0 !important;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.5s ease,
+        filter 0.4s ease;
+}
+
+.gallery > div:hover img,
+.gallery > div:hover video {
+    transform: scale(1.06);
+
+    filter:
+        brightness(1.08);
+}
+
+
+/* =========================================================
+   DELETE PHOTO BUTTON
+========================================================= */
+
+.gallery form {
+    z-index: 5;
+}
+
+.gallery form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px !important;
+    height: 30px !important;
+
+    padding: 0 !important;
+
+    font-size: 20px;
+
+    line-height: 1;
+
+    background:
+        rgba(255, 76, 76, 0.92) !important;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.2) !important;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.4);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.gallery form button:hover {
+    transform: scale(1.12);
+
+    background:
+        var(--gold) !important;
+
+    color:
+        #080b11 !important;
+}
+
+
+/* =========================================================
+   LIGHTBOX
+========================================================= */
+
+.lightbox {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background:
+        rgba(2, 4, 8, 0.96);
+
+    z-index: 99999;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.lightbox::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 76, 76, 0.07),
+            transparent 60%
+        );
+
+    pointer-events: none;
+}
+
+.lightbox img,
+.lightbox video {
+    position: relative;
+    z-index: 2;
+
+    width: auto;
+    height: auto;
+
+    max-width: min(92vw, 1200px);
+    max-height: 84vh;
+
+    object-fit: contain;
+
+    border-radius: 14px;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.1);
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.7),
+        0 0 35px rgba(255, 215, 0, 0.12);
+}
+
+.lightbox .close-btn {
+    position: absolute;
+
+    z-index: 5;
+
+    top: 20px;
+    right: 25px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+    font-size: 34px;
+
+    line-height: 1;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease,
+        background 0.25s ease;
+}
+
+.lightbox .close-btn:hover {
+    color: var(--red);
+
+    background:
+        rgba(255, 76, 76, 0.1);
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================================================
+   POPUP / MODAL
+========================================================= */
+
+.modal {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(0, 0, 0, 0.85);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    width: min(500px, 100%);
+
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #171b25,
+            #090c12
+        );
+
+    border:
+        1px solid rgba(255, 255, 255, 0.1);
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    color: var(--gold);
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.65),
+        0 0 30px rgba(255, 76, 76, 0.12);
+}
+
+.modal-content input {
+    width: min(100%, 320px);
+
+    padding: 12px 14px;
+
+    color: white;
+
+    background:
+        rgba(255, 255, 255, 0.05);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.1);
+
+    border-radius: 10px;
+
+    outline: none;
+}
+
+.modal-content input:focus {
+    border-color: var(--red);
+
+    box-shadow:
+        0 0 15px rgba(255, 76, 76, 0.15);
+}
+
+.modal-content button {
+    padding: 11px 18px;
+
+    color: white;
+
+    background: var(--red);
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.modal-content button:hover {
+    background: var(--gold);
+
+    color: #080b11;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.close-btn {
+    color: white;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   LOGOUT BUTTON
+========================================================= */
+
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+
+    padding: 8px 16px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4c4c,
+            #d93636
+        );
+
+    border:
+        1px solid rgba(255, 120, 120, 0.25);
+
+    border-radius: 22px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 18px rgba(255, 76, 76, 0.18);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        color 0.25s ease;
+}
+
+.logout-btn:hover {
+    color: var(--red);
+
+    background:
+        rgba(255, 76, 76, 0.05);
+
+    border-color:
+        var(--red);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(255, 76, 76, 0.25);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    position: relative;
+
+    margin-top: 70px;
+
+    padding: 45px 20px 35px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(7, 10, 15, 0.9),
+            rgba(2, 4, 8, 0.98)
+        );
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    color: var(--text-muted);
+
+    font-size: 14px;
+
+    overflow: hidden;
+}
+
+footer::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 15%;
+    right: 15%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--red),
+            var(--gold),
+            transparent
+        );
+}
+
+footer h3 {
+    margin: 0 0 15px;
+
+    color: var(--gold);
+
+    font-size: 20px;
+}
+
+footer p {
+    margin: 7px 0;
+}
+
+footer a {
+    color: var(--red);
+
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+footer a:hover {
+    color: var(--gold);
+
+    text-shadow:
+        0 0 10px rgba(255, 215, 0, 0.35);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    :root {
+        --nav-height: 72px;
+    }
+
+    nav {
+        height: var(--nav-height);
+        padding: 0 10px;
+    }
+
+    nav ul {
+        gap: 8px;
+
+        overflow-x: auto;
+        justify-content: flex-start;
+
+        scrollbar-width: none;
+
+        padding: 0 5px;
+    }
+
+    nav ul::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav ul li a {
+        font-size: 13px;
+        padding: 8px 5px;
+    }
+
+    .logout-btn {
+        min-height: 34px;
+        padding: 7px 11px;
+        font-size: 12px;
+    }
+
+    #musicToggle {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .profile-header {
+        margin-top: 30px;
+    }
+
+    .buttons {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+    .section {
+        padding: 25px;
+    }
+
+    .gallery {
+        grid-template-columns:
+            repeat(
+                auto-fill,
+                minmax(160px, 1fr)
+            );
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    :root {
+        --nav-height: 64px;
+    }
+
+    body {
+        padding-top: var(--nav-height);
+    }
+
+    nav {
+        height: var(--nav-height);
+
+        padding:
+            0 8px;
+    }
+
+    nav ul {
+        gap: 7px;
+    }
+
+    nav ul li a {
+        font-size: 11px;
+
+        padding:
+            7px 3px;
+    }
+
+    .logout-btn {
+        min-height: 31px;
+
+        padding:
+            6px 9px;
+
+        font-size: 11px;
+    }
+
+    #musicToggle {
+        width: 32px;
+        height: 32px;
+
+        font-size: 14px;
+    }
+
+
+    /* Profile */
+
+    .profile-header {
+        width: calc(100% - 20px);
+
+        margin:
+            22px auto 20px;
+
+        padding:
+            32px 15px 28px;
+
+        border-radius: 22px;
+    }
+
+    .profile-header label {
+        width: 125px;
+        height: 125px;
+    }
+
+    .profile-header h1 {
+        margin-top: 17px;
+
+        font-size: 28px;
+    }
+
+
+    /* Buttons */
+
+    .buttons {
+        width: calc(100% - 20px);
+
+        margin:
+            15px auto 25px;
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 9px;
+    }
+
+    .buttons button {
+        min-height: 48px;
+
+        padding:
+            10px 7px;
+
+        border-radius: 11px;
+
+        font-size: 13px;
+    }
+
+
+    /* Sections */
+
+    .section {
+        width: calc(100% - 20px);
+
+        padding: 20px 15px;
+
+        border-radius: 18px;
+    }
+
+    .section h2 {
+        font-size: 22px;
+
+        margin-bottom: 20px;
+    }
+
+    .card {
+        padding:
+            12px 13px;
+
+        font-size: 14px;
+
+        line-height: 1.4;
+    }
+
+
+    /* Gallery */
+
+    .gallery {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .gallery > div {
+        height: 180px;
+        border-radius: 12px;
+    }
+
+    .gallery form button {
+        width: 27px !important;
+        height: 27px !important;
+
+        font-size: 17px;
+    }
+
+
+    /* Lightbox */
+
+    .lightbox {
+        padding: 15px;
+    }
+
+    .lightbox img,
+    .lightbox video {
+        max-width: 96vw;
+        max-height: 78vh;
+
+        border-radius: 10px;
+    }
+
+    .lightbox .close-btn {
+        top: 12px;
+        right: 12px;
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 29px;
+    }
+
+
+    /* Footer */
+
+    footer {
+        margin-top: 45px;
+
+        padding:
+            35px 15px 28px;
+
+        font-size: 13px;
+    }
+
+    footer h3 {
+        font-size: 18px;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+========================================================= */
+
+@media (max-width: 420px) {
+
+    nav ul {
+        gap: 5px;
+    }
+
+    nav ul li a {
+        font-size: 10px;
+    }
+
+    .logout-btn {
+        padding:
+            6px 8px;
+
+        font-size: 10px;
+    }
+
+    .profile-header {
+        width: calc(100% - 16px);
+
+        padding:
+            27px 12px 24px;
+    }
+
+    .profile-header label {
+        width: 110px;
+        height: 110px;
+    }
+
+    .profile-header h1 {
+        font-size: 25px;
+    }
+
+    .buttons {
+        width: calc(100% - 16px);
+
+        gap: 7px;
+    }
+
+    .buttons button {
+        font-size: 12px;
+
+        min-height: 45px;
+    }
+
+    .section {
+        width: calc(100% - 16px);
+
+        padding:
+            18px 11px;
+    }
+
+    .section h2 {
+        font-size: 20px;
+    }
+
+    .gallery {
+        gap: 8px;
+    }
+
+    .gallery > div {
+        height: 145px;
+    }
+
+    .card {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+========================================================= */
+
+@media (max-width: 340px) {
+
+    nav ul li a {
+        font-size: 9px;
+    }
+
+    .buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery > div {
+        height: 210px;
+    }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+========================================================= */
+
+@media (hover: none) {
+
+    .profile-header label:hover {
+        transform: none;
+    }
+
+    .buttons button:hover {
+        transform: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+
+    .gallery > div:hover {
+        transform: none;
+    }
+
+    .gallery > div:hover img,
+    .gallery > div:hover video {
+        transform: none;
+    }
+
+    .logout-btn:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
