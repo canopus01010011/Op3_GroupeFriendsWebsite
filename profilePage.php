@@ -14,10 +14,7 @@ set_security_headers();
 
 $userId = $_SESSION['user_id'];
 
-// SECURITY FIX: previously "SELECT * FROM users WHERE id='$userId'" via
-// string interpolation. $userId comes from the session so it's not
-// directly attacker-controlled, but interpolated SQL is a bad habit that's
-// one refactor away from becoming exploitable — switched to prepared.
+
 $stmt = $conn->prepare("SELECT * FROM users WHERE id = ?");
 $stmt->bind_param("i", $userId);
 $stmt->execute();
@@ -35,7 +32,7 @@ $username = $user['username'];
 // strtolower($username) . "_score" and interpolated it into a backtick
 // identifier in SQL. Column names can't be parameterized in prepared
 // statements, so the correct fix is a whitelist, not real_escape_string().
-$validScoreColumns = ['souheil_score', 'lilya_score', 'nazim_score', 'soumeya_score', 'younesd_score', 'wassim_score', 'younes0_score'];
+$validScoreColumns = ['memeber1_score', 'memeber2_score', 'memeber3_score', 'memeber4_score', 'memeber5_score', 'memeber6_score', 'memeber7_score'];
 $score_column = strtolower($username) . '_score';
 
 if (!in_array($score_column, $validScoreColumns, true)) {
